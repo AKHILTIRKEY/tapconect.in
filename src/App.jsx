@@ -24,6 +24,9 @@ import BusinessProfile from './BusinessProfile'
 import { QRCodeCanvas } from 'qrcode.react'
 import BusinessProfileStudio from './BusinessProfileStudio'
 
+// Your live website address (used inside QR codes)
+const SITE_URL = 'https://tapconect.in'
+
 function App() {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -1539,6 +1542,7 @@ if (businessId) {
                 <td>
                   <QRCodeCanvas
                     id={`qr-${qr.id}`}
+                    value={`${SITE_URL}/?id=${encodeURIComponent(qr.businessId)}&source=qr`}
                     value={qr.url}
                     size={120}
                     level="H"

@@ -315,13 +315,9 @@ const links = allLinks.filter(item => {
     return item.type === 'instagram' && item.url
   }
 
-  if (business.productType === 'all_in_one') {
-    return Boolean(item.url)
-  }
-
-  return false
+  // Older businesses with no product type show all their links
+  return Boolean(item.url)
 })
-
   const mapUrl = address
     ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`
     : ''

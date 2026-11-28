@@ -1109,6 +1109,313 @@ body {
   }
 }
 
+/* ==========================================
+   TAPCONNECT V2.0 - STEP 1
+   LIGHT & AIRY THEME (cream + soft green)
+   Keep this block at the very END of the file
+   ========================================== */
+
+.tc-studio,
+.tc-studio-message {
+  --tc-bg: #f6f3ea;
+  --tc-paper: #fffdf8;
+  --tc-ink: #1f2a22;
+  --tc-muted: #667064;
+  --tc-line: rgba(31, 42, 34, 0.09);
+  --tc-leaf: #3f6b4d;
+  --tc-leaf-dark: #2f5239;
+  --tc-mist: #e7efe2;
+  --tc-sun: #d9b45a;
+}
+
+/* ---------- PAGE BACKGROUND ---------- */
+
+.tc-studio {
+  background:
+    radial-gradient(ellipse at 50% -10%, #fbf6e2, transparent 55%),
+    var(--tc-bg);
+  color: var(--tc-ink);
+}
+
+.tc-studio::before {
+  display: none;
+}
+
+/* ---------- MAIN CARD ---------- */
+
+.tc-profile-card {
+  background: var(--tc-paper);
+  border: 1px solid var(--tc-line);
+  border-radius: 26px;
+  box-shadow:
+    0 1px 2px rgba(31, 42, 34, 0.04),
+    0 28px 60px -28px rgba(31, 42, 34, 0.22);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* ---------- TOP: BUSINESS INITIAL ---------- */
+
+/* The old cover is hidden (not deleted) */
+.tc-cover {
+  display: none;
+}
+
+.tc-profile-intro {
+  margin-top: 0;
+  padding: 44px 24px 16px;
+}
+
+.tc-logo {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 24px;
+  overflow: visible;
+  border: none;
+  border-radius: 58% 42% 55% 45% / 50% 56% 44% 50%;
+  background: var(--tc-mist);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  color: var(--tc-leaf);
+  font-family: 'Playfair Display', serif;
+  font-size: 52px;
+  font-weight: 500;
+  line-height: 1;
+  text-shadow: none;
+  transform: none;
+}
+
+.tc-logo::before {
+  display: none;
+}
+
+/* Thin hand-drawn style ring around the letter */
+.tc-logo::after {
+  top: -9px;
+  left: -9px;
+  right: -9px;
+  bottom: -9px;
+  width: auto;
+  height: auto;
+  background: none;
+  filter: none;
+  border: 1.5px solid var(--tc-sun);
+  border-radius: 46% 54% 50% 50% / 56% 44% 56% 44%;
+  transform: rotate(-7deg);
+}
+
+.tc-logo:hover {
+  transform: rotate(-3deg);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* ---------- NAME AND DETAILS ---------- */
+
+.tc-category {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 999px;
+  background: var(--tc-mist);
+  color: var(--tc-leaf);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.tc-profile-intro h1 {
+  margin: 16px 0 8px;
+  color: var(--tc-ink);
+  font: 500 32px/1.12 'Playfair Display', serif;
+  font-size: clamp(26px, 8vw, 32px);
+  letter-spacing: -0.01em;
+}
+
+.tc-address {
+  color: var(--tc-muted);
+  font-size: 12.5px;
+}
+
+.tc-description {
+  color: var(--tc-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.tc-intro-rule {
+  width: 36px;
+  height: 2px;
+  margin: 24px auto 20px;
+  border-radius: 2px;
+  background: var(--tc-sun);
+  opacity: 0.8;
+}
+
+.tc-section-eyebrow {
+  color: var(--tc-leaf);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+}
+
+.tc-connect-heading h2,
+.tc-map-heading h2 {
+  color: var(--tc-ink);
+  font: 500 24px 'Playfair Display', serif;
+}
+
+.tc-connect-heading p {
+  color: var(--tc-muted);
+  font-size: 12.5px;
+}
+
+/* ---------- LINK BUTTONS ---------- */
+
+/* Hides the extra empty links section in the page */
+.tc-links:empty {
+  display: none;
+}
+
+.tc-links {
+  gap: 10px;
+  padding: 6px 20px 26px;
+}
+
+.tc-action-card {
+  min-height: 68px;
+  padding: 10px 14px;
+  gap: 14px;
+  border: 1px solid var(--tc-line);
+  border-radius: 18px;
+  background: #ffffff;
+  color: var(--tc-ink);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 1px 2px rgba(31, 42, 34, 0.04);
+}
+
+.tc-action-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(63, 107, 77, 0.35);
+  background: #ffffff;
+  box-shadow: 0 14px 28px -18px rgba(31, 42, 34, 0.35);
+}
+
+.tc-link-icon {
+  width: 42px;
+  height: 42px;
+  flex-basis: 42px;
+  border: none;
+  border-radius: 13px;
+  background: #f1f4ee;
+  color: var(--tc-ink);
+}
+
+.tc-whatsapp .tc-link-icon {
+  background: #e6f6ec;
+  color: #1fa855;
+  border: none;
+}
+
+.tc-instagram .tc-link-icon {
+  background: #fcebf3;
+  color: #c2337f;
+  border: none;
+}
+
+.tc-google .tc-link-icon {
+  background: #eef3fe;
+  border: none;
+}
+
+.tc-call .tc-link-icon {
+  background: #e8f0fe;
+  color: #2563eb;
+  border: none;
+}
+
+.tc-website .tc-link-icon {
+  background: #f0ebfd;
+  color: #7c5cd6;
+  border: none;
+}
+
+.tc-link-copy strong {
+  color: var(--tc-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tc-link-copy small {
+  color: var(--tc-muted);
+  font-size: 11.5px;
+}
+
+.tc-link-arrow {
+  color: var(--tc-leaf);
+}
+
+/* ---------- MAP ---------- */
+
+.tc-map-section {
+  padding: 26px 22px;
+  border-top: 1px solid var(--tc-line);
+  background: #f8f6ef;
+}
+
+.tc-map-heading p {
+  color: var(--tc-muted);
+}
+
+.tc-map-pin {
+  color: var(--tc-leaf);
+}
+
+.tc-map-frame {
+  border: 1px solid var(--tc-line);
+  border-radius: 18px;
+}
+
+.tc-map-section iframe {
+  filter: saturate(0.85) contrast(1.02);
+}
+
+.tc-directions {
+  border: none;
+  border-radius: 14px;
+  background: var(--tc-leaf);
+  color: #ffffff;
+  box-shadow: 0 10px 22px -12px rgba(47, 82, 57, 0.6);
+}
+
+.tc-directions:hover {
+  background: var(--tc-leaf-dark);
+}
+
+/* ---------- FOOTER AND MESSAGES ---------- */
+
+.tc-profile-footer {
+  border-top: 1px solid var(--tc-line);
+  color: var(--tc-muted);
+}
+
+.tc-footer-mark {
+  border: 1px solid rgba(63, 107, 77, 0.35);
+  color: var(--tc-leaf);
+}
+
+.tc-profile-footer strong {
+  color: var(--tc-leaf-dark);
+}
+
+.tc-studio-footnote {
+  color: #8a9386;
+}
+
+.tc-studio-message {
+  background: var(--tc-bg);
+  color: var(--tc-leaf);
+}
 
 
 
