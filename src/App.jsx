@@ -23,6 +23,10 @@ import './App.css'
 import BusinessProfile from './BusinessProfile'
 import { QRCodeCanvas } from 'qrcode.react'
 import BusinessProfileStudio from './BusinessProfileStudio'
+import CardBatchTool from './CardBatchTool'
+import CardPrintTool from './CardPrintTool'
+import BusinessBatchTool from './BusinessBatchTool'
+import NfcLinkTool from './NfcLinkTool'
 
 // Your live website address (used inside QR codes)
 const SITE_URL = 'https://tapconect.in'
@@ -899,6 +903,12 @@ if (businessId) {
 
               {error && <div className="form-error">{error}</div>}
 
+              <BusinessBatchTool
+                user={user}
+                existingBusinesses={businesses}
+                onCreated={loadBusinesses}
+              />
+
               {showForm && (
                 <section className="panel business-form-panel">
                   <div className="panel-heading">
@@ -1243,6 +1253,15 @@ if (businessId) {
       </button>
     </div>
 
+        <CardBatchTool
+      user={user}
+      existingCards={nfcCards}
+      onCreated={loadNfcCards}
+    />
+
+    <CardPrintTool existingCards={nfcCards} />
+    <NfcLinkTool businesses={businesses} />
+
     {showNfcForm && (
       <form onSubmit={handleAddNfcCard} className="business-form">
         <h3>Register New NFC Card</h3>
@@ -1480,6 +1499,7 @@ if (businessId) {
     </div>
 
     {error && <div className="error-message">{error}</div>}
+    <CardPrintTool existingCodes={businesses.map((item) => item.id)} />
 
     {showQrForm && (
       <form
@@ -1543,7 +1563,6 @@ if (businessId) {
                   <QRCodeCanvas
                     id={`qr-${qr.id}`}
                     value={`${SITE_URL}/?id=${encodeURIComponent(qr.businessId)}&source=qr`}
-                    value={qr.url}
                     size={120}
                     level="H"
                   />
